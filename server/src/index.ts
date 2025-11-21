@@ -22,6 +22,7 @@ io.on("connection", (socket) => {
   socket.on("join-room", (payload: { roomId: string; participant: ParticipantState }) => {
     const { roomId, participant } = payload;
     socket.join(roomId);
+    socket.join(participant.id);
     roomRegistry.addParticipant(roomId, participant);
     socket.to(roomId).emit("participant-joined", participant);
     socket.emit("room-snapshot", roomRegistry.snapshot(roomId));
